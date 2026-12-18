@@ -34,8 +34,8 @@ void loop()
   menu.poll();
 
   // TODO получаем данные температуры и влажности от датчиков
-  float currenTemp = 22, 0f;
-  float currentHumidity = 50, 0f;
+  float currenTemp = 22.0f;
+  float currentHumidity = 50.0f;
   // устанавливаем в меню полученные значения
   menu.setCurrent(currenTemp, currentHumidity);
 
@@ -43,12 +43,12 @@ void loop()
 
   // Целевые параметры
   float targetTemp = (menu.mode() == IncubMode::AUTO) ? dayProfile.temp : menu.manualTemp();
-  float hum = (menu.maodu() == IncubMode::AUTO) ? dayProfile.humidity : menu.manualHum();
+  float hum = (menu.mode() == IncubMode::AUTO) ? dayProfile.humidity : menu.manualHum();
 
   // Автоповорот: только в Авто и если день разрешает
   static uint32_t lastTurn = 0;
   // в режиме  AUTO и наступил день, когда поворот разрешен и прошло установленое время последнего поворота 
-  if (menu.mode() == IncubMode::AUTO && dayProfile.autoTurn() &&
+  if (menu.mode() == IncubMode::AUTO && dayProfile.autoTurn &&
       millis() - lastTurn > menu.turnIntervalH() * 3600000UL)
   {
     lastTurn = millis();
@@ -56,7 +56,7 @@ void loop()
     /* поворот */
   }
   // Нагрев — через ваш существующий Heater/DeviceMode, targetT → heater.setTarget(targetT);
-  
+
   ui.poll();
   targetTemp = ui.value();
 
