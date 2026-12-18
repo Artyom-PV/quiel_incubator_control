@@ -1,4 +1,5 @@
 #pragma once
+#include <Arduino.h>
 #include <ESP32Encoder.h>
 
 class EncoderInput {
@@ -8,6 +9,7 @@ public:
     int32_t readDelta();
     // true — ровно один раз на нажатие (с антидребезгом по фронту)
     bool buttonPressed();
+    bool buttonDown() const { return digitalRead(_swPin) == LOW; }
 
 private:
     ESP32Encoder _enc;
